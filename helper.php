@@ -53,11 +53,11 @@ class helper_plugin_pageimage extends DokuWiki_Plugin {
         
         list($ext,$mime,$dl) = mimetype($src);
         
-        if(substr($mime,0,5) == 'image' && ($ext == 'jpg' || $ext == 'jpeg' || $ext == 'png')){
+        if(substr($mime,0,5) == 'image' && ($ext == 'jpg' || $ext == 'jpeg' || $ext == 'png' || $ext == 'webp')){
             
             $ret .= '<a href="'.wl($id).'">';
             //add image tag
-            $ret .= '<img src="'.ml($src,array('w'=>$width,'h'=>$height)).'"';
+            $ret .= '<img src="'.ml($src,array('width'=>$width,'height'=>$height)).'"';
             $ret .= ' class="media'.$align.'"';
 
             // make left/right alignment for no-CSS view work (feeds)
@@ -101,6 +101,8 @@ class helper_plugin_pageimage extends DokuWiki_Plugin {
                 $src = $id .'.png';
                 if(!@file_exists(mediaFN($src))) {
                     $src = $id .'.jpeg';
+               if(!@file_exists(mediaFN($src))) {
+                    $src = $id .'.webp';
                     if(!@file_exists(mediaFN($src))) {
                         $src = p_get_metadata($id,'relation firstimage');
                         if(!$flags['firstimage'] || !@file_exists(mediaFN($src))) {
@@ -108,6 +110,7 @@ class helper_plugin_pageimage extends DokuWiki_Plugin {
                         }
                     }
                 }
+				}
             }
         }
         return $src;
