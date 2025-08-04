@@ -53,7 +53,7 @@ class helper_plugin_pageimage extends DokuWiki_Plugin {
         
         list($ext,$mime,$dl) = mimetype($src);
         
-        if(substr($mime,0,5) == 'image' && ($ext == 'jpg' || $ext == 'jpeg' || $ext == 'png')){
+        if(substr($mime,0,5) == 'image' && ($ext == 'jpg' || $ext == 'jpeg' || $ext == 'png' || $ext == 'webp')){
             
             $ret .= '<a href="'.wl($id).'">';
             //add image tag
